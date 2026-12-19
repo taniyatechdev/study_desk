@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#f5f0e8;
+font-family:Arial;
+}
+
+.box{
+background:white;
+padding:40px;
+width:320px;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:8px;
+font-size:15px;
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+border:none;
+background:#1a1208;
+color:white;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+button:hover{
+background:#d4451a;
+}
+
+p{
+text-align:center;
+margin-top:15px;
+}
+
+a{
+color:#d4451a;
+text-decoration:none;
+}
+
+.error{
+color:red;
+font-size:14px;
+margin-top:5px;
+display:block;
+}
+
+.success{
+color:green;
+font-size:14px;
+margin-top:10px;
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>Signup</h1>
+
+<input type="text" id="username" placeholder="Username">
+<span class="error" id="userError"></span>
+
+<input type="email" id="email" placeholder="Email">
+<span class="error" id="emailError"></span>
+
+<input type="password" id="password" placeholder="Password">
+<span class="error" id="passError"></span>
+
+<button onclick="signup()">
+Signup
+</button>
+
+<p class="success" id="successMsg"></p>
+
+<p>
+Already have account?
+<a href="login.html">Login</a>
+</p>
+
+</div>
+
+<script>
+
+function signup(){
+
+let username = document.getElementById("username").value.trim();
+let email = document.getElementById("email").value.trim();
+let password = document.getElementById("password").value.trim();
+
+document.getElementById("userError").innerHTML = "";
+document.getElementById("emailError").innerHTML = "";
+document.getElementById("passError").innerHTML = "";
+document.getElementById("successMsg").innerHTML = "";
+
+let valid = true;
+
+/* Username Validation */
+if(username === ""){
+document.getElementById("userError").innerHTML =
+"Username is required";
+valid = false;
+}
+else if(username.length < 3){
+document.getElementById("userError").innerHTML =
+"Username must be at least 3 characters";
+valid = false;
+}
+
+/* Email Validation */
+let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if(email === ""){
+document.getElementById("emailError").innerHTML =
+"Email is required";
+valid = false;
+}
+else if(!email.match(emailPattern)){
+document.getElementById("emailError").innerHTML =
+"Enter valid email";
+valid = false;
+}
+
+/* Password Validation */
+let passwordPattern =
+/^(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{6,}$/;
+
+if(password === ""){
+document.getElementById("passError").innerHTML =
+"Password is required";
+valid = false;
+}
+else if(!password.match(passwordPattern)){
+document.getElementById("passError").innerHTML =
+"Password must contain uppercase, lowercase, number and 6+ characters";
+valid = false;
+}
+
+/* If All Correct */
+if(valid){
+
+localStorage.setItem("username", username);
+localStorage.setItem("email", email);
+localStorage.setItem("password", password);
+
+document.getElementById("successMsg").innerHTML =
+"Signup successful";
+
+setTimeout(() => {
+window.location.href = "login.html";
+}, 1500);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

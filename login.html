@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:#f5f0e8;
+font-family:Arial;
+}
+.box{
+background:white;
+padding:40px;
+width:320px;
+border-radius:12px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h1{
+text-align:center;
+margin-bottom:20px;
+}
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+button{
+width:100%;
+padding:12px;
+margin-top:20px;
+border:none;
+background:#1a1208;
+color:white;
+border-radius:8px;
+cursor:pointer;
+}
+button:hover{
+background:#d4451a;
+}
+p{
+text-align:center;
+margin-top:15px;
+}
+a{
+color:#d4451a;
+text-decoration:none;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Login</h1>
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<button onclick="login()">
+    Login
+</button>
+<p>
+    Don't have account?
+<a href="signup.html">Signup</a>
+</p>
+</div>
+<script>
+
+function login(){
+
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+
+let savedEmail = localStorage.getItem("email");
+let savedPassword = localStorage.getItem("password");
+
+/* check if account exists */
+
+if(savedEmail === null || savedPassword === null){
+
+alert("You have to sign up first");
+
+return;
+
+}
+
+/* login success */
+
+if(email === savedEmail && password === savedPassword){
+
+localStorage.setItem("loggedIn","true");
+
+window.location.href = "student.html";
+
+}
+
+/* wrong credentials */
+
+else{
+
+alert("Wrong email or password");
+
+}
+
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudyDesk</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#f5f0e8;
+font-family:'DM Sans',sans-serif;
+color:#1a1208;
+min-height:100vh;
+padding-bottom:40px;
+transition:0.3s;
+}
+
+/* header */
+
+header{
+max-width:900px;
+margin:auto;
+padding:40px 20px 0;
+display:flex;
+justify-content:space-between;
+align-items:end;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.brand h1{
+font-size:50px;
+font-family:'Playfair Display',serif;
+font-weight:900;
+}
+
+.brand span{
+color:#d4451a;
+}
+
+.brand p{
+font-size:13px;
+color:#8a7e6a;
+margin-top:5px;
+}
+
+.date-chip{
+background:#1a1208;
+color:white;
+padding:10px 18px;
+border-radius:50px;
+font-size:13px;
+}
+
+/* stats */
+
+.stats-bar{
+max-width:900px;
+margin:25px auto 0;
+padding:0 20px;
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.stat{
+display:flex;
+flex-direction:column;
+}
+
+.stat-num{
+font-size:34px;
+font-family:'Playfair Display',serif;
+font-weight:700;
+}
+
+.stat-label{
+font-size:12px;
+color:#8a7e6a;
+text-transform:uppercase;
+}
+
+.stat-divider{
+width:1px;
+background:#e0d8c8;
+}
+
+/* progress */
+
+.progress-wrap{
+max-width:900px;
+margin:18px auto 0;
+padding:0 20px;
+}
+
+.progress-bar-bg{
+width:100%;
+height:7px;
+background:#e0d8c8;
+border-radius:50px;
+overflow:hidden;
+}
+
+.progress-bar-fill{
+width:0%;
+height:100%;
+background:linear-gradient(to right,#2a6049,#d4451a);
+transition:0.4s;
+}
+
+/* form */
+
+.add-form{
+max-width:900px;
+margin:30px auto 0;
+padding:0 20px;
+}
+
+.form-card{
+background:#fffef9;
+padding:25px;
+border-radius:18px;
+border:1px solid #e0d8c8;
+box-shadow:0 5px 20px rgba(0,0,0,0.05);
+}
+
+.form-row{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.form-group{
+flex:1;
+min-width:150px;
+display:flex;
+flex-direction:column;
+gap:5px;
+}
+
+label{
+font-size:12px;
+color:#8a7e6a;
+text-transform:uppercase;
+}
+
+input,
+select{
+padding:12px 14px;
+border:1px solid #e0d8c8;
+border-radius:10px;
+background:#f5f0e8;
+font-size:14px;
+outline:none;
+}
+
+input:focus,
+select:focus{
+border-color:#d4451a;
+}
+
+.add-btn{
+background:#1a1208;
+color:white;
+border:none;
+padding:12px 22px;
+border-radius:10px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.add-btn:hover{
+background:#d4451a;
+transform:translateY(-2px);
+}
+
+/* filters */
+
+.filter-bar{
+max-width:900px;
+margin:25px auto 0;
+padding:0 20px;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+align-items:center;
+}
+
+.filter-label{
+font-size:12px;
+color:#8a7e6a;
+}
+
+.filter-btn{
+border:1px solid #e0d8c8;
+background:white;
+padding:8px 16px;
+border-radius:50px;
+cursor:pointer;
+font-size:13px;
+transition:0.3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+background:#1a1208;
+color:white;
+}
+
+/* task list */
+
+.task-list{
+max-width:900px;
+margin:25px auto;
+padding:0 20px;
+display:flex;
+flex-direction:column;
+gap:16px;
+}
+
+/* task card */
+
+.task-card{
+background:#fffef9;
+border:1px solid #e0d8c8;
+border-radius:16px;
+padding:18px;
+display:flex;
+align-items:flex-start;
+gap:15px;
+box-shadow:0 4px 12px rgba(0,0,0,0.04);
+transition:0.3s;
+}
+
+.task-card:hover{
+transform:translateY(-3px);
+}
+
+.task-card.done{
+opacity:0.6;
+}
+
+.task-card.done .task-title{
+text-decoration:line-through;
+}
+
+.overdue{
+border:2px solid red;
+}
+
+.check-wrap input{
+width:20px;
+height:20px;
+cursor:pointer;
+margin-top:4px;
+}
+
+.task-info{
+flex:1;
+}
+
+.task-title{
+font-size:18px;
+font-weight:700;
+}
+
+.task-meta{
+margin-top:8px;
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.tag{
+font-size:11px;
+padding:5px 10px;
+border-radius:50px;
+font-weight:700;
+text-transform:uppercase;
+}
+
+.tag-study{
+background:#fde8b0;
+}
+
+.tag-assignment{
+background:#ffd6cc;
+}
+
+.tag-exam{
+background:#d6e8ff;
+}
+
+.tag-personal{
+background:#d6f0e0;
+}
+
+.priority{
+font-size:11px;
+font-weight:700;
+text-transform:uppercase;
+}
+
+.priority-high{
+color:#d4451a;
+}
+
+.priority-med{
+color:#a07000;
+}
+
+.priority-low{
+color:#2a6049;
+}
+
+.due-date{
+font-size:12px;
+color:#8a7e6a;
+}
+
+.days-left{
+font-size:12px;
+color:#d4451a;
+}
+
+/* timer */
+
+.timer-box{
+margin-top:12px;
+font-size:13px;
+font-weight:700;
+color:#2a6049;
+}
+
+.timer-finished{
+margin-top:12px;
+font-size:13px;
+font-weight:700;
+color:red;
+}
+
+.timer-buttons{
+margin-top:12px;
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.more-time-btn{
+border:none;
+border-radius:8px;
+background:#1a1208;
+color:white;
+cursor:pointer;
+padding:8px 12px;
+font-size:12px;
+font-weight:600;
+transition:0.3s;
+}
+
+.more-time-btn:hover{
+background:#d4451a;
+transform:translateY(-2px);
+}
+
+.del-btn{
+border:none;
+background:none;
+font-size:20px;
+cursor:pointer;
+color:#8a7e6a;
+transition:0.3s;
+}
+
+.del-btn:hover{
+color:#d4451a;
+}
+
+.empty-state{
+text-align:center;
+padding:60px 20px;
+color:#8a7e6a;
+}
+
+/* dark mode */
+
+.dark{
+background:#121212;
+color:white;
+}
+
+.dark .form-card,
+.dark .task-card,
+.dark input,
+.dark select,
+.dark .filter-btn{
+background:#1f1f1f;
+color:white;
+border-color:#444;
+}
+
+.dark .brand p,
+.dark .stat-label{
+color:#bbb;
+}
+
+/* mobile */
+
+@media(max-width:600px){
+
+header{
+padding:25px 15px 0;
+}
+
+.brand h1{
+font-size:38px;
+}
+
+.stats-bar,
+.progress-wrap,
+.add-form,
+.filter-bar,
+.task-list{
+padding:0 15px;
+}
+
+.form-row{
+flex-direction:column;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<button onclick="toggleTheme()" class="add-btn">
+Dark Mode
+</button>
+
+<button onclick="logout()" class="add-btn">
+Logout
+</button>
+
+<div class="brand">
+<h1>Study<span>Desk</span></h1>
+<p>Student Task Tracker</p>
+<p id="welcomeUser"></p>
+</div>
+
+<div class="date-chip" id="dateChip"></div>
+
+</header>
+
+<!-- stats -->
+
+<div class="stats-bar">
+
+<div class="stat">
+<span class="stat-num" id="statTotal">0</span>
+<span class="stat-label">Total</span>
+</div>
+
+<div class="stat-divider"></div>
+
+<div class="stat">
+<span class="stat-num" id="statDone">0</span>
+<span class="stat-label">Done</span>
+</div>
+
+<div class="stat-divider"></div>
+
+<div class="stat">
+<span class="stat-num" id="statLeft">0</span>
+<span class="stat-label">Left</span>
+</div>
+
+</div>
+
+<!-- progress -->
+
+<div class="progress-wrap">
+<div class="progress-bar-bg">
+<div class="progress-bar-fill" id="progressFill"></div>
+</div>
+</div>
+
+<!-- add form -->
+
+<div class="add-form">
+
+<div class="form-card">
+
+<div class="form-row">
+
+<div class="form-group" style="flex:2;">
+<label>Task</label>
+<input type="text" id="taskInput" placeholder="Enter your task">
+</div>
+
+<div class="form-group">
+<label>Category</label>
+
+<select id="catSelect">
+<option value="study">📚Study</option>
+<option value="assignment">📝Assignment</option>
+<option value="exam">📊Exam</option>
+<option value="personal">👤Personal</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Priority</label>
+
+<select id="prioSelect">
+<option value="high">🔴High</option>
+<option value="med">🟡Medium</option>
+<option value="low">🟢Low</option>
+</select>
+</div>
+
+<div class="form-group">
+<label>Due Date 📅</label>
+<input type="date" id="dueInput">
+</div>
+
+<div class="form-group">
+<label>Timer (Minutes) ⏳</label>
+<input type="number" id="timerInput" placeholder="Minutes">
+</div>
+
+<button class="add-btn" onclick="addTask()">
+Add
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- filters -->
+
+<div class="filter-bar">
+
+<span class="filter-label">Filter:</span>
+
+<button class="filter-btn active"
+onclick="setFilter('all',this)">
+All
+</button>
+
+<button class="filter-btn"
+onclick="setFilter('study',this)">
+📚Study
+</button>
+
+<button class="filter-btn"
+onclick="setFilter('assignment',this)">
+📝Assignment
+</button>
+
+<button class="filter-btn"
+onclick="setFilter('exam',this)">
+📊Exam
+</button>
+
+<button class="filter-btn"
+onclick="setFilter('personal',this)">
+👤Personal
+</button>
+
+</div>
+
+<!-- search -->
+
+<div style="max-width:900px;margin:20px auto;padding:0 20px;">
+
+<input type="text"
+id="searchInput"
+placeholder="Search tasks..."
+style="width:100%;padding:14px;border-radius:10px;border:1px solid #ccc;">
+
+</div>
+
+<!-- task list -->
+
+<div class="task-list" id="taskList"></div>
+
+<script>
+
+if(localStorage.getItem("loggedIn") !== "true"){
+window.location.href = "login.html";
+}
+
+let tasks = JSON.parse(
+localStorage.getItem('studydesk_tasks')
+) || [];
+
+let currentFilter = 'all';
+
+let nextId = tasks.length > 0
+? Math.max(...tasks.map(task => task.id)) + 1
+: 1;
+
+document.getElementById("welcomeUser").innerHTML =
+"Welcome, " + localStorage.getItem("username");
+
+/* date */
+
+function setDate(){
+
+const today = new Date();
+
+document.getElementById('dateChip').innerHTML =
+today.toDateString();
+
+}
+
+/* save */
+
+function save(){
+
+localStorage.setItem(
+'studydesk_tasks',
+JSON.stringify(tasks)
+);
+
+}
+
+/* stats */
+
+function updateStats(){
+
+let total = tasks.length;
+
+let done = tasks.filter(
+task => task.done
+).length;
+
+let left = total - done;
+
+document.getElementById('statTotal').innerHTML = total;
+document.getElementById('statDone').innerHTML = done;
+document.getElementById('statLeft').innerHTML = left;
+
+let percent = total > 0
+? (done / total) * 100
+: 0;
+
+document.getElementById('progressFill').style.width =
+percent + '%';
+
+}
+
+/* days left */
+
+function getDaysLeft(date){
+
+if(!date) return "";
+
+let today = new Date();
+let due = new Date(date);
+
+today.setHours(0,0,0,0);
+due.setHours(0,0,0,0);
+
+let diff =
+Math.ceil((due - today)/(1000*60*60*24));
+
+if(diff < 0){
+return "Overdue";
+}
+
+if(diff === 0){
+return "Due Today";
+}
+
+return diff + " days left";
+
+}
+
+/* timer */
+
+function getRemainingTime(task){
+
+if(!task.timerRunning){
+
+if(task.timeLeft){
+
+let diff = task.timeLeft;
+
+let hrs =
+Math.floor(diff / (1000*60*60));
+
+let mins =
+Math.floor((diff % (1000*60*60)) / (1000*60));
+
+let secs =
+Math.floor((diff % (1000*60)) / 1000);
+
+return hrs + "h " +
+mins + "m " +
+secs + "s";
+
+}
+
+return task.timerMinutes + " min";
+
+}
+
+let now = new Date().getTime();
+
+let diff = task.timerEnd - now;
+
+if(diff <= 0){
+
+return "Time Finished";
+
+}
+
+let hrs =
+Math.floor(diff / (1000*60*60));
+
+let mins =
+Math.floor((diff % (1000*60*60)) / (1000*60));
+
+let secs =
+Math.floor((diff % (1000*60)) / 1000);
+
+return hrs + "h " +
+mins + "m " +
+secs + "s";
+
+}
+
+/* start timer */
+
+function startTimer(id){
+
+tasks = tasks.map(task => {
+
+if(task.id === id){
+
+if(!task.timerRunning){
+
+let now = new Date().getTime();
+
+let remaining =
+task.timeLeft ||
+(task.timerMinutes * 60 * 1000);
+
+task.timerEnd = now + remaining;
+
+task.timerRunning = true;
+
+}
+
+}
+
+return task;
+
+});
+
+save();
+
+renderTasks();
+
+}
+
+/* pause */
+
+function pauseTimer(id){
+
+tasks = tasks.map(task => {
+
+if(task.id === id){
+
+if(task.timerRunning){
+
+let now = new Date().getTime();
+
+task.timeLeft =
+task.timerEnd - now;
+
+task.timerRunning = false;
+
+}
+
+}
+
+return task;
+
+});
+
+save();
+
+renderTasks();
+
+}
+
+/* restart */
+
+function restartTimer(id){
+
+tasks = tasks.map(task => {
+
+if(task.id === id){
+
+let now = new Date().getTime();
+
+let totalTime =
+task.timerMinutes * 60 * 1000;
+
+task.timerEnd = now + totalTime;
+
+task.timeLeft = totalTime;
+
+task.timerRunning = true;
+
+task.alerted = false;
+
+}
+
+return task;
+
+});
+
+save();
+
+renderTasks();
+
+}
+
+/* add time */
+
+function addMoreTime(id){
+
+let extra =
+prompt("Add extra minutes");
+
+if(extra === null) return;
+
+extra = Number(extra);
+
+if(extra <= 0) return;
+
+tasks = tasks.map(task => {
+
+if(task.id === id){
+
+let extraMs =
+extra * 60 * 1000;
+
+if(task.timerRunning){
+
+task.timerEnd += extraMs;
+
+}
+
+else{
+
+task.timeLeft =
+(task.timeLeft || 0)
++ extraMs;
+
+}
+
+task.alerted = false;
+
+}
+
+return task;
+
+});
+
+save();
+
+renderTasks();
+
+}
+
+/* render */
+
+function renderTasks(){
+
+let taskList = document.getElementById('taskList');
+
+let searchValue =
+document.getElementById('searchInput')
+.value.toLowerCase();
+
+let filteredTasks = tasks.filter(task => {
+
+let matchesFilter =
+currentFilter === 'all' ||
+task.cat === currentFilter;
+
+let matchesSearch =
+task.title.toLowerCase()
+.includes(searchValue);
+
+return matchesFilter && matchesSearch;
+
+});
+
+/* sorting */
+
+const priorityOrder = {
+high:1,
+med:2,
+low:3
+};
+
+filteredTasks.sort((a,b)=>{
+
+if(a.due && b.due){
+
+let dateCompare =
+new Date(a.due) - new Date(b.due);
+
+if(dateCompare !== 0){
+return dateCompare;
+}
+
+}
+
+if(a.due && !b.due) return -1;
+
+if(!a.due && b.due) return 1;
+
+return priorityOrder[a.prio] -
+priorityOrder[b.prio];
+
+});
+
+taskList.innerHTML = '';
+
+if(filteredTasks.length === 0){
+
+taskList.innerHTML = `
+<div class="empty-state">
+No tasks added yet
+</div>
+`;
+
+}
+
+else{
+
+filteredTasks.forEach(task => {
+
+let card = document.createElement('div');
+
+card.className = 'task-card';
+
+if(task.done){
+card.classList.add('done');
+}
+
+if(getDaysLeft(task.due) === "Overdue"){
+card.classList.add('overdue');
+}
+
+card.innerHTML = `
+
+<div class="check-wrap">
+
+<input type="checkbox"
+${task.done ? 'checked' : ''}
+onchange="toggleTask(${task.id})">
+
+</div>
+
+<div class="task-info">
+
+<div class="task-title">
+${task.title}
+</div>
+
+<div class="task-meta">
+
+<span class="tag tag-${task.cat}">
+${task.cat}
+</span>
+
+<span class="priority priority-${task.prio}">
+${task.prio}
+</span>
+
+<span class="due-date">
+${task.due || 'No Date'}
+</span>
+
+<span class="days-left">
+${getDaysLeft(task.due)}
+</span>
+
+</div>
+
+<div class="${
+getRemainingTime(task) ===
+'Time Finished'
+? 'timer-finished'
+: 'timer-box'
+}">
+⏳ ${getRemainingTime(task)}
+</div>
+
+<div class="timer-buttons">
+
+${
+!task.timerRunning &&
+getRemainingTime(task) !== "Time Finished"
+? `
+<button class="more-time-btn"
+onclick="startTimer(${task.id})">
+▶ Start
+</button>
+`
+: ''
+}
+
+${
+task.timerRunning
+? `
+<button class="more-time-btn"
+onclick="pauseTimer(${task.id})">
+⏸ Pause
+</button>
+`
+: ''
+}
+
+<button class="more-time-btn"
+onclick="restartTimer(${task.id})">
+🔄 Restart
+</button>
+
+<button class="more-time-btn"
+onclick="addMoreTime(${task.id})">
+➕ Add Time
+</button>
+
+</div>
+
+</div>
+
+<button class="del-btn"
+onclick="editTask(${task.id})">
+✏
+</button>
+
+<button class="del-btn"
+onclick="deleteTask(${task.id})">
+✕
+</button>
+
+`;
+
+taskList.appendChild(card);
+
+});
+
+}
+
+updateStats();
+
+}
+
+/* timer checker */
+
+setInterval(() => {
+
+let changed = false;
+
+tasks.forEach(task => {
+
+if(
+task.timerRunning &&
+!task.done
+){
+
+let now =
+new Date().getTime();
+
+if(
+now >= task.timerEnd &&
+!task.alerted
+){
+
+alert(
+"⏰ Timer Finished!\n\n" +
+task.title
+);
+
+task.alerted = true;
+
+task.timerRunning = false;
+
+changed = true;
+
+}
+
+}
+
+});
+
+if(changed){
+
+save();
+
+renderTasks();
+
+}
+
+else{
+
+renderTasks();
+
+}
+
+},1000);
+
+/* add task */
+
+function addTask(){
+
+let title = document.getElementById('taskInput')
+.value.trim();
+
+if(title === ''){
+
+alert('Enter task');
+
+return;
+
+}
+
+let minutes =
+document.getElementById('timerInput').value;
+
+let task = {
+
+id:nextId++,
+
+title:title,
+
+cat:document.getElementById('catSelect').value,
+
+prio:document.getElementById('prioSelect').value,
+
+due:document.getElementById('dueInput').value,
+
+done:false,
+
+timerMinutes:minutes || 0,
+
+timerRunning:false,
+
+timerEnd:null,
+
+timeLeft:null,
+
+alerted:false
+
+};
+
+tasks.push(task);
+
+save();
+
+renderTasks();
+
+document.getElementById('taskInput').value = '';
+document.getElementById('timerInput').value = '';
+
+}
+
+/* toggle */
+
+function toggleTask(id){
+
+tasks = tasks.map(task => {
+
+if(task.id === id){
+
+task.done = !task.done;
+
+}
+
+return task;
+
+});
+
+save();
+
+renderTasks();
+
+}
+
+/* delete */
+
+function deleteTask(id){
+
+tasks = tasks.filter(
+task => task.id !== id
+);
+
+save();
+
+renderTasks();
+
+}
+
+/* edit */
+
+function editTask(id){
+
+let task =
+tasks.find(task => task.id === id);
+
+let newTitle = prompt(
+"Edit task",
+task.title
+);
+
+if(newTitle !== null &&
+newTitle.trim() !== ""){
+
+task.title = newTitle;
+
+save();
+
+renderTasks();
+
+}
+
+}
+
+/* filter */
+
+function setFilter(filter,btn){
+
+currentFilter = filter;
+
+document.querySelectorAll('.filter-btn')
+.forEach(button => {
+
+button.classList.remove('active');
+
+});
+
+btn.classList.add('active');
+
+renderTasks();
+
+}
+
+/* search */
+
+document.getElementById('searchInput')
+.addEventListener('input',renderTasks);
+
+/* enter */
+
+document.getElementById('taskInput')
+.addEventListener('keypress',function(e){
+
+if(e.key === 'Enter'){
+
+addTask();
+
+}
+
+});
+
+/* start */
+
+setDate();
+
+renderTasks();
+
+/* theme */
+
+function toggleTheme(){
+
+document.body.classList.toggle('dark');
+
+}
+
+/* logout */
+
+function logout(){
+
+localStorage.removeItem("loggedIn");
+
+window.location.href = "login.html";
+
+}
+
+</script>
+
+</body>
+</html>
